@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Ultimate Premium Weather</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-night-clear">
+    <!-- Ambient Weather Particles Layer -->
+    <div id="animLayer" class="anim-layer"></div>
+
+    <main id="glassCard" class="glass-weather-card">
+        
+        <!-- Interactive Native Spinners -->
+        <div id="loader" class="loader hidden"></div>
+
+        <!-- Upper System Control Hook -->
+        <header class="card-header">
+            <div class="theme-toggles">
+                <div class="toggle-container">
+                    <span class="unit-label">°C</span>
+                    <label class="switch">
+                        <input type="checkbox" id="unitToggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="unit-label">°F</span>
+                </div>
+                <!-- Independent Theme Mode Override -->
+                <button id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark">🌙</button>
+            </div>
+            
+            <button id="locationBtn" class="icon-btn" title="Detect Current Location">🧭</button>
+        </header>
+
+        <!-- Dynamic Warnings & Banners Layer -->
+        <div id="weatherAlert" class="weather-alert hidden"></div>
+        <div id="error-message" class="error-message hidden" role="alert">
+            <span class="error-icon">⚠️</span>
+            <span id="error-text">City not found</span>
+        </div>
+
+        <div id="weather-display" class="transition-wrapper">
+            <!-- Top Section Analytics -->
+            <div class="top-section">
+                <div class="icon-wrapper float-anim">
+                    <img id="weatherIcon" class="hidden main-weather-icon" src="" alt="Realtime weather icons">
+                </div>
+                
+                <h1 class="temperature"><span id="tempValue">--</span><span class="temp-unit" id="tempUnit">°C</span></h1>
+                
+                <div class="location-badge">
+                    <span class="loc-icon">📍</span>
+                    <h2 id="cityName">--</h2>
+                    <button id="favBtn" class="fav-icon" title="Save to Favorites">⭐</button>
+                </div>
+                
+                <p id="dateTime" class="date-time">--</p>
+                <p id="condition" class="weather-condition">--</p>
+            </div>
+
+            <!-- Chart Timeline Component -->
+            <div class="chart-section">
+                <canvas id="tempChart"></canvas>
+            </div>
+
+            <!-- Responsive Dense Information Block -->
+            <div class="middle-section">
+                <div class="info-card"><span class="info-icon">🌡️</span><div class="info-texts"><span class="info-label">Feels Like</span><span id="feelsLike" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">💧</span><div class="info-texts"><span class="info-label">Humidity</span><span id="humidity" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">💨</span><div class="info-texts"><span class="info-label">Wind</span><span id="windSpeed" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">🧭</span><div class="info-texts"><span class="info-label">Direction</span><span id="windDir" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">☔</span><div class="info-texts"><span class="info-label">Rain Prob.</span><span id="rainProb" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">😷</span><div class="info-texts"><span class="info-label">AQI</span><span id="aqi" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">🌅</span><div class="info-texts"><span class="info-label">Sunrise</span><span id="sunrise" class="info-val">--</span></div></div>
+                <div class="info-card"><span class="info-icon">🌇</span><div class="info-texts"><span class="info-label">Sunset</span><span id="sunset" class="info-val">--</span></div></div>
+            </div>
+
+            <!-- Future Prediction Scroller -->
+            <div class="forecast-section">
+                <div class="forecast-header-ui">
+                    <h3 class="forecast-title">Forecast</h3>
+                </div>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Javascript injection targets here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-section">
+            <div class="input-wrapper">
+                <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off" list="citySuggestions">
+                <button id="micBtn" class="mic-btn" title="Voice Search">🎤</button>
+                <datalist id="citySuggestions"></datalist>
+            </div>
+            <button id="searchBtn" class="gradient-btn">Search</button>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
