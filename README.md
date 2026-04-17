@@ -1,16 +1,50 @@
-# React + Vite
+# 🌦️ Smart Weather Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and interactive weather dashboard that provides real-time weather data for cities across the world 🌍
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- 🌍 Global City Search
+- 🌡️ Temperature Toggle (°C ↔ °F)
+- 📊 Interactive Temperature Graph
+- 📅 Weekly Weather Forecast
+- 🌅 Sunrise & Sunset Time
+- 🌬️ Wind Speed & Direction
+- 🌫️ Air Quality Index (AQI)
+- 🌧️ Rain Probability
+- 🚨 Smart Weather Alerts (🔥 Extreme Heat Warning above 35°C)
+- 🎨 Clean and modern UI with smooth animations
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🔌 API Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- OpenWeather API (for real-time weather and forecast data)
+
+---
+
+## 🛠️ Tech Stack
+
+- HTML
+- CSS
+- JavaScript
+- React + Vite
+
+---
+
+## 📸 Screenshots
+
+<img width="391" height="875" alt="image" src="https://github.com/user-attachments/assets/db6b6940-f39a-4e68-a132-00aad2fa77a7" />
+
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/amanpandey149/Weather-app.git
+cd Weather-app
+npm install
+npm run dev
